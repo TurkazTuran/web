@@ -1,1 +1,599 @@
-Djkdkd
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Stempel Generator</title>
+    <style>
+        :root {
+            --bg: #eef1f6;
+            --card: #ffffff;
+            --text: #1b2430;
+            --muted: #6b7686;
+            --line: #e3e8ef;
+            --accent: #3b5bfd;
+            --ok: #16a34a;
+            --ok-soft: rgba(22, 163, 74, 0.07);
+            --bad: #dc2626;
+            --bad-soft: rgba(220, 38, 38, 0.07);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 10% -10%, #dfe7ff 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 110%, #e6f7ee 0%, transparent 55%),
+                var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 32px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 20px 50px rgba(16, 24, 40, 0.10);
+            display: flex;
+            max-width: 880px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* ---------- Formular ---------- */
+        .form-section {
+            flex: 1;
+            padding: 36px;
+        }
+
+        .form-section h2 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label.field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted);
+        }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            background: #f8fafc;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+            transition: border-color .15s, box-shadow .15s, background .15s;
+        }
+
+        input[type="text"]:focus, input[type="date"]:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(59, 91, 253, 0.14);
+        }
+
+        /* Segment-Schalter für den Status */
+        .segmented {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #f1f4f9;
+            border-radius: 12px;
+        }
+
+        .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .segmented label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 8px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .18s ease;
+            user-select: none;
+        }
+
+        .segmented .dot {
+            width: 9px; height: 9px; border-radius: 50%;
+        }
+
+        .segmented label[for="stGreen"] .dot { background: var(--ok); }
+        .segmented label[for="stRed"] .dot { background: var(--bad); }
+
+        .segmented input:checked + label {
+            background: #fff;
+            color: var(--text);
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+        }
+
+        .segmented input:focus-visible + label {
+            box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.3);
+        }
+
+        /* ---------- Vorschau ---------- */
+        .preview-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 36px 24px;
+            background:
+                linear-gradient(#f7f9fc, #f7f9fc) padding-box,
+                #f7f9fc;
+            border-left: 1px solid var(--line);
+            background-image: radial-gradient(#d9dfe9 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+        }
+
+        /* ---------- Stempel ---------- */
+        .stamp {
+            --c: var(--ok);
+            --c-soft: var(--ok-soft);
+            position: relative;
+            width: 360px;
+            height: 230px;
+            border: 3px solid var(--c);
+            border-radius: 18px;
+            color: var(--c);
+            background: var(--c-soft);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 24px rgba(16, 24, 40, 0.12);
+            transition: color .25s ease, border-color .25s ease, background .25s ease;
+        }
+
+        .stamp.red {
+            --c: var(--bad);
+            --c-soft: var(--bad-soft);
+        }
+
+        /* Innenrahmen */
+        .stamp::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1.5px solid var(--c);
+            border-radius: 10px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .stamp-header {
+            position: relative;
+            text-align: center;
+            font-size: 28px;
+            line-height: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid var(--c);
+            white-space: nowrap;
+        }
+
+        .stamp-main {
+            position: relative;
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 18px;
+            min-height: 0;
+        }
+
+        .stamp-icon {
+            flex: 0 0 auto;
+            width: 72px;
+            height: 72px;
+            border: 3px solid var(--c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .stamp-body {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            gap: 8px;
+        }
+
+        .stamp-row {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stamp-row small {
+            font-size: 13px;
+            line-height: 14px;
+            font-weight: 700;
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        .stamp-row span {
+            font-size: 22px;
+            line-height: 28px;
+            font-weight: 700;
+            white-space: nowrap;
+            color: #000000;
+            text-overflow: ellipsis;
+        }
+
+        /* ---------- Download ---------- */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(59, 91, 253, 0.32);
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+        .btn-download:hover {
+            background: #2f4ae0;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(59, 91, 253, 0.38);
+        }
+
+        .btn-download:active { transform: translateY(0); }
+
+        .btn-download:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 91, 253, 0.3);
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+        @media (max-width: 760px) {
+            .container { flex-direction: column; }
+            .preview-section { border-left: none; border-top: 1px solid var(--line); }
+        }
+
+        @media (max-width: 400px) {
+            .stamp { width: 300px; }
+            .stamp-header { letter-spacing: 1.5px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Eingabefenster / Formular -->
+    <div class="form-section">
+        <h2>Stempel Konfigurator</h2>
+        <p class="subtitle">Status, Prüfer und Datum festlegen – die Vorschau aktualisiert sich live.</p>
+
+        <div class="form-group">
+            <span class="field-label" style="display:block;margin-bottom:8px;">Status</span>
+            <div class="segmented">
+                <input type="radio" name="status" id="stGreen" value="green" checked onchange="updateStamp()">
+                <label for="stGreen"><span class="dot"></span>Verifiziert</label>
+
+                <input type="radio" name="status" id="stRed" value="red" onchange="updateStamp()">
+                <label for="stRed"><span class="dot"></span>Nicht verifiziert</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="sachbearbeiterInput">Sachbearbeiter</label>
+            <input type="text" id="sachbearbeiterInput" value="E. Gaybalizada" oninput="updateStamp()">
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="stellenzeichenInput">Stellenzeichen</label>
+            <input type="text" id="stellenzeichenInput" value="S 4327" oninput="updateStamp()">
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="dateInput">Datum</label>
+            <input type="date" id="dateInput" oninput="updateStamp()">
+        </div>
+    </div>
+
+    <!-- Vorschau / Stempel -->
+    <div class="preview-section">
+        <div class="preview-label">Vorschau</div>
+        <div id="stampBox" class="stamp">
+            <div id="stampHeader" class="stamp-header">VERIFIZIERT</div>
+            <div class="stamp-main">
+                <div id="stampIcon" class="stamp-icon">✔</div>
+                <div class="stamp-body">
+                    <div class="stamp-row"><small>Sachbearbeiter:</small><span id="outSachbearbeiter">E. Gaybalizada</span></div>
+                    <div class="stamp-row"><small>Stellenzeichen:</small><span id="outStellenzeichen">S 4327</span></div>
+                    <div class="stamp-row"><small>Datum:</small><span id="outDate">--.--.----</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-download" onclick="downloadStampPNG()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>
+                </svg>
+                Als Bild herunterladen
+            </button>
+            <label class="check">
+                <input type="checkbox" id="transparentCheck" checked>
+                Transparenter Hintergrund (PNG)
+            </label>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Heutiges Datum als Standard setzen
+    document.getElementById('dateInput').valueAsDate = new Date();
+
+    function updateStamp() {
+        const status = document.querySelector('input[name="status"]:checked').value;
+        const sachbearbeiter = document.getElementById('sachbearbeiterInput').value;
+        const dateVal = document.getElementById('dateInput').value;
+
+        // Datum formattieren (JJJJ-MM-TT zu TT.MM.JJJJ)
+        let formattedDate = dateVal;
+        if (dateVal) {
+            const parts = dateVal.split('-');
+            if (parts.length === 3) {
+                formattedDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
+            }
+        }
+
+        const stampBox = document.getElementById('stampBox');
+        const stampHeader = document.getElementById('stampHeader');
+        const stampIcon = document.getElementById('stampIcon');
+
+        // Werte übertragen
+        document.getElementById('outSachbearbeiter').innerText = sachbearbeiter;
+        document.getElementById('outDate').innerText = formattedDate;
+        document.getElementById('outStellenzeichen').innerText =
+            document.getElementById('stellenzeichenInput').value || '–';
+
+        // Farben und Symbole anpassen
+        if (status === 'green') {
+            stampBox.classList.remove('red');
+            stampHeader.innerText = "VERIFIZIERT";
+            stampIcon.innerText = "✔";
+        } else {
+            stampBox.classList.add('red');
+            stampHeader.innerText = "NICHT VERIFIZIERT";
+            stampIcon.innerText = "✖";
+        }
+    }
+
+    /* ---------- PNG-Export ---------- */
+    const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    // Text mit Buchstabenabstand (wie CSS letter-spacing), unabhängig vom Browser-Support
+    function drawSpaced(ctx, text, x, y, spacing, center) {
+        const chars = Array.from(text);
+        const widths = chars.map(ch => ctx.measureText(ch).width);
+        const total = widths.reduce((a, b) => a + b, 0) + spacing * chars.length;
+        let cx = center ? x - total / 2 : x;
+        ctx.textAlign = 'left';
+        chars.forEach((ch, i) => {
+            ctx.fillText(ch, cx, y);
+            cx += widths[i] + spacing;
+        });
+    }
+
+    function fitText(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return text;
+        let t = text;
+        while (t.length > 0 && ctx.measureText(t + '…').width > maxWidth) {
+            t = t.slice(0, -1);
+        }
+        return t + '…';
+    }
+
+    function renderStampCanvas(transparent) {
+        const S = 4;              // Auflösungsfaktor (4x = scharf auch im PDF)
+        const W = 360, H = 230;   // Stempelgröße
+        const PAD = 14;           // Rand um den gedrehten Stempel
+        const angle = -3 * Math.PI / 180;
+        const a = Math.abs(angle);
+
+        const bw = Math.ceil(W * Math.cos(a) + H * Math.sin(a)) + PAD * 2;
+        const bh = Math.ceil(H * Math.cos(a) + W * Math.sin(a)) + PAD * 2;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = bw * S;
+        canvas.height = bh * S;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(S, S);
+
+        if (!transparent) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, bw, bh);
+        }
+
+        const isGreen = !document.getElementById('stampBox').classList.contains('red');
+        const color = isGreen ? '#16a34a' : '#dc2626';
+        const soft = isGreen ? 'rgba(22,163,74,0.07)' : 'rgba(220,38,38,0.07)';
+
+        const headerText = document.getElementById('stampHeader').innerText;
+        const nameText = document.getElementById('outSachbearbeiter').innerText;
+        const dateText = document.getElementById('outDate').innerText;
+        const stzText = document.getElementById('outStellenzeichen').innerText;
+
+        // Stempel gedreht in die Mitte setzen
+        ctx.translate(bw / 2, bh / 2);
+        ctx.rotate(angle);
+        ctx.translate(-W / 2, -H / 2);
+
+        // Hintergrund + Außenrahmen
+        roundRectPath(ctx, 1.5, 1.5, W - 3, H - 3, 14.5);
+        ctx.fillStyle = soft;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = color;
+        ctx.stroke();
+
+        // Innenrahmen
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        roundRectPath(ctx, 9.75, 9.75, W - 19.5, H - 19.5, 10);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Überschrift + Trennlinie
+        ctx.fillStyle = color;
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = `800 20px ${FONT}`;
+        drawSpaced(ctx, headerText, W / 2, 40, 3, true);
+
+        ctx.beginPath();
+        ctx.moveTo(25, 55.75);
+        ctx.lineTo(W - 25, 55.75);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Symbol im Kreis
+        const icx = W - 25 - 36, icy = 147;
+        ctx.beginPath();
+        ctx.arc(icx, icy, 34.5, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        if (isGreen) {
+            ctx.moveTo(icx - 13, icy + 1);
+            ctx.lineTo(icx - 4, icy + 11);
+            ctx.lineTo(icx + 13, icy - 11);
+        } else {
+            ctx.moveTo(icx - 11, icy - 11);
+            ctx.lineTo(icx + 11, icy + 11);
+            ctx.moveTo(icx + 11, icy - 11);
+            ctx.lineTo(icx - 11, icy + 11);
+        }
+        ctx.stroke();
+
+        // Prüfer + Datum
+        const tx = 25, maxW = W - 25 - 90 - tx;
+
+        ctx.font = `700 12px ${FONT}`;
+        ctx.globalAlpha = 0.7;
+        drawSpaced(ctx, 'PRÜFER', tx, 96, 1.4, false);
+        drawSpaced(ctx, 'STELLENZEICHEN', tx, 140, 1.4, false);
+        drawSpaced(ctx, 'DATUM', tx, 184, 1.4, false);
+        ctx.globalAlpha = 1;
+
+        ctx.font = `700 18px ${FONT}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(fitText(ctx, nameText, maxW), tx, 116);
+        ctx.fillText(fitText(ctx, stzText, maxW), tx, 160);
+        ctx.fillText(fitText(ctx, dateText, maxW), tx, 204);
+
+        return canvas;
+    }
+
+    function downloadStampPNG() {
+        const transparent = document.getElementById('transparentCheck').checked;
+        const canvas = renderStampCanvas(transparent);
+
+        const isGreen = !document.getElementById('stampBox').classList.contains('red');
+        const dateVal = document.getElementById('dateInput').value || new Date().toISOString().slice(0, 10);
+        const fileName = `stempel-${isGreen ? 'verifiziert' : 'nicht-verifiziert'}-${dateVal}.png`;
+
+        canvas.toBlob(function (blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+    }
+
+    // Initiales Update beim Laden
+    updateStamp();
+</script>
+
+</body>
+</html>
