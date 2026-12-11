@@ -517,11 +517,11 @@
         ctx.stroke();
         ctx.restore();
 
-        // Überschrift + Trennlinie
+        // Überschrift + Trennlinie (an die CSS-Vorschau angepasst)
         ctx.fillStyle = color;
         ctx.textBaseline = 'alphabetic';
-        ctx.font = `800 20px ${FONT}`;
-        drawSpaced(ctx, headerText, W / 2, 40, 3, true);
+        ctx.font = `800 28px ${FONT}`;
+        drawSpaced(ctx, headerText, W / 2, 42, 3, true);
 
         ctx.beginPath();
         ctx.moveTo(25, 55.75);
@@ -552,21 +552,35 @@
         }
         ctx.stroke();
 
-        // Prüfer + Datum
+        // Beschriftungen: gleiche Farbe, Deckkraft und Unterstreichung wie in der Vorschau
         const tx = 25, maxW = W - 25 - 90 - tx;
-
-        ctx.font = `700 12px ${FONT}`;
+        ctx.fillStyle = color;
+        ctx.font = `700 13px ${FONT}`;
         ctx.globalAlpha = 0.7;
-        drawSpaced(ctx, 'PRÜFER', tx, 96, 1.4, false);
-        drawSpaced(ctx, 'STELLENZEICHEN', tx, 140, 1.4, false);
-        drawSpaced(ctx, 'DATUM', tx, 184, 1.4, false);
+        ctx.textAlign = 'left';
+        const labels = [
+            ['Sachbearbeiter:', 88],
+            ['Stellenzeichen:', 132],
+            ['Datum:', 176]
+        ];
+        labels.forEach(([label, y]) => {
+            ctx.fillText(label, tx, y);
+            const width = ctx.measureText(label).width;
+            ctx.beginPath();
+            ctx.moveTo(tx, y + 2);
+            ctx.lineTo(tx + width, y + 2);
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+        });
         ctx.globalAlpha = 1;
 
-        ctx.font = `700 18px ${FONT}`;
+        // Hauptangaben sind – wie in der CSS-Vorschau – schwarz
+        ctx.fillStyle = '#000000';
+        ctx.font = `700 22px ${FONT}`;
         ctx.textAlign = 'left';
-        ctx.fillText(fitText(ctx, nameText, maxW), tx, 116);
-        ctx.fillText(fitText(ctx, stzText, maxW), tx, 160);
-        ctx.fillText(fitText(ctx, dateText, maxW), tx, 204);
+        ctx.fillText(fitText(ctx, nameText, maxW), tx, 110);
+        ctx.fillText(fitText(ctx, stzText, maxW), tx, 154);
+        ctx.fillText(fitText(ctx, dateText, maxW), tx, 198);
 
         return canvas;
     }
