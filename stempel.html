@@ -173,7 +173,7 @@
             border: 3px solid var(--c);
             border-radius: 18px;
             color: var(--c);
-            background: var(--c-soft);
+            background: #ffffff;
             padding: 18px 22px;
             display: flex;
             flex-direction: column;
@@ -489,7 +489,6 @@
 
         const isGreen = !document.getElementById('stampBox').classList.contains('red');
         const color = isGreen ? '#16a34a' : '#dc2626';
-        const soft = isGreen ? 'rgba(22,163,74,0.07)' : 'rgba(220,38,38,0.07)';
 
         const headerText = document.getElementById('stampHeader').innerText;
         const nameText = document.getElementById('outSachbearbeiter').innerText;
@@ -503,7 +502,7 @@
 
         // Hintergrund + Außenrahmen
         roundRectPath(ctx, 1.5, 1.5, W - 3, H - 3, 14.5);
-        ctx.fillStyle = soft;
+        ctx.fillStyle = '#ffffff';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = color;
