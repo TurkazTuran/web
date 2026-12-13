@@ -12,7 +12,7 @@
             --muted: #6b7686;
             --line: #e3e8ef;
             --accent: #3b5bfd;
-            --ok: #16a34a;
+            --ok: #038432;
             --ok-soft: rgba(22, 163, 74, 0.07);
             --bad: #dc2626;
             --bad-soft: rgba(220, 38, 38, 0.07);
@@ -331,11 +331,7 @@
 <div class="container">
     <!-- Eingabefenster / Formular -->
     <div class="form-section">
-        <h2>Stempel Konfigurator</h2>
-        <p class="subtitle">Status, Prüfer und Datum festlegen – die Vorschau aktualisiert sich live.</p>
-
         <div class="form-group">
-            <span class="field-label" style="display:block;margin-bottom:8px;">Status</span>
             <div class="segmented">
                 <input type="radio" name="status" id="stGreen" value="green" checked onchange="updateStamp()">
                 <label for="stGreen"><span class="dot"></span>Verifiziert</label>
@@ -381,7 +377,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>
                 </svg>
-                Als Bild herunterladen
+                Herunterladen
             </button>
             <label class="check">
                 <input type="checkbox" id="transparentCheck" checked>
