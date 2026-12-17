@@ -1,7 +1,7 @@
 {
     "sourceUrl": "https://teiba.de/gebetszeiten.php",
     "timezone": "Europe/Berlin",
-    "fetchedAt": "2026-12-16T01:13:54+00:00",
+    "fetchedAt": "2026-12-17T01:13:32+00:00",
     "prayers": [
         {
             "label": "Morgengebet",
@@ -9,7 +9,7 @@
         },
         {
             "label": "Sonnenaufgang",
-            "time": "08:04"
+            "time": "08:05"
         },
         {
             "label": "Mittagsgebet",
