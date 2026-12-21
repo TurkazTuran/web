@@ -561,6 +561,62 @@
 			}
 		}
 
+		function mergeRemoteAppData(remoteData, localData) {
+			const localCategories = new Map(localData.kategorien.map(category => [category.id, category]));
+			const mergedCategories = remoteData.kategorien.map(remoteCategory => {
+				const localCategory = localCategories.get(remoteCategory.id);
+				if (!localCategory) return remoteCategory;
+
+				localCategories.delete(remoteCategory.id);
+				const mergedCategory = { ...remoteCategory };
+				["ast_items", "lp_items", "ki_items"].forEach(key => {
+					const localItems = new Map(localCategory[key].map(item => [item.id, item]));
+					mergedCategory[key] = remoteCategory[key].map(remoteItem => {
+						const localItem = localItems.get(remoteItem.id);
+						if (!localItem) return remoteItem;
+						localItems.delete(remoteItem.id);
+						return { ...remoteItem, selected: localItem.selected };
+					});
+					mergedCategory[key].push(...localItems.values());
+				});
+				return mergedCategory;
+			});
+
+			mergedCategories.push(...localCategories.values());
+			const activeId = localCategories.has(localData.active_category_id)
+				? localData.active_category_id
+				: (mergedCategories.some(category => category.id === localData.active_category_id)
+					? localData.active_category_id
+					: remoteData.active_category_id);
+
+			return normalizeAppData({
+				...remoteData,
+				active_category_id: activeId,
+				kategorien: mergedCategories
+			});
+		}
+
+		async function loadRemoteAppData() {
+			try {
+				const response = await fetch(`./scripts/unterlagen-liste.json?v=${Date.now()}`, {
+					cache: "no-store"
+				});
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+				const remoteRaw = await response.json();
+				const remoteData = normalizeAppData(remoteRaw);
+				const localRaw = JSON.parse(localStorage.getItem(STORAGE_APP_DATA));
+				const localData = localRaw ? normalizeAppData(localRaw) : null;
+
+				appData = localData ? mergeRemoteAppData(remoteData, localData) : remoteData;
+				saveAppData();
+				selectedCategoryIds = loadSelectedCategoryIds();
+				renderAll();
+			} catch (error) {
+				console.error("Standardliste konnte nicht geladen werden. Vorhandene lokale Daten werden verwendet.", error);
+			}
+		}
+
 		function saveAppData() {
 			appData.exported_at = new Date().toISOString();
 			localStorage.setItem(STORAGE_APP_DATA, JSON.stringify(appData));
@@ -1335,6 +1391,7 @@
 
 		initTheme();
 		renderAll();
+		loadRemoteAppData();
 	</script>
 </body>
 </html>
