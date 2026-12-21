@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "exported_at": "2026-12-21T07:59:22.417Z",
-  "active_category_id": 1,
+  "exported_at": "2026-12-21T11:44:49.693Z",
+  "active_category_id": 4,
   "kategorien": [
     {
       "id": 1,
@@ -15,11 +15,11 @@
         {
           "id": "ly5kauufp838",
           "text": "Aufenthaltskarte,",
-          "selected": false
+          "selected": true
         },
         {
           "id": "iizafzjp2q1l",
-          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
+          "text": "ErklĂ¤rung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         },
         {
@@ -29,7 +29,7 @@
         },
         {
           "id": "2n0qflnwp838",
-          "text": "Eheurkunde mit Übersetzung und Apostille,",
+          "text": "Eheurkunde mit Ăbersetzung und Apostille,",
           "selected": false
         },
         {
@@ -44,7 +44,7 @@
         },
         {
           "id": "zfje6i0n6drc",
-          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
+          "text": "ErklĂ¤rung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         }
       ],
@@ -61,7 +61,7 @@
         },
         {
           "id": "oukq2axx3315",
-          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
+          "text": "ErklĂ¤rung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         },
         {
@@ -71,7 +71,7 @@
         },
         {
           "id": "ewyyotjiqa8m",
-          "text": "Eheurkunde mit Übersetzung und Apostille,",
+          "text": "Eheurkunde mit Ăbersetzung und Apostille,",
           "selected": false
         },
         {
@@ -86,7 +86,7 @@
         },
         {
           "id": "dt80c25q6ha6",
-          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
+          "text": "ErklĂ¤rung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         }
       ],
@@ -119,12 +119,12 @@
       "ast_items": [
         {
           "id": "6qffh6kqiysk",
-          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
+          "text": "vollstĂ¤ndiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "g5zdazauiysk",
-          "text": "eine aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
+          "text": "eine aktuelle Arbeitsbescheinigung (nicht Ă¤lter als 14 Tage),",
           "selected": false
         },
         {
@@ -144,12 +144,12 @@
         },
         {
           "id": "xgohgghac9sj",
-          "text": "vollständiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
+          "text": "vollstĂ¤ndiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "31sveqf6c9sj",
-          "text": "Nachweis aktueller Mietkosten (Überweisungsbeleg, Buchungsbestätigung oder Kontoauszug),",
+          "text": "Nachweis aktueller Mietkosten (Ăberweisungsbeleg, BuchungsbestĂ¤tigung oder Kontoauszug),",
           "selected": false
         },
         {
@@ -164,7 +164,7 @@
         },
         {
           "id": "6smjft8ofdba",
-          "text": "Erklärung zum Beschäftigungsverhältnis (siehe Anhang),",
+          "text": "ErklĂ¤rung zum BeschĂ¤ftigungsverhĂ¤ltnis (siehe Anhang),",
           "selected": false
         },
         {
@@ -174,7 +174,7 @@
         },
         {
           "id": "gjxn0306ensl",
-          "text": "aktuellen Tarifvertrag mit Vergütungstabelle,",
+          "text": "aktuellen Tarifvertrag mit VergĂźtungstabelle,",
           "selected": false
         },
         {
@@ -184,7 +184,7 @@
         },
         {
           "id": "qt6neatvd3h6",
-          "text": "Bankbestätigung über die Restschuld,",
+          "text": "BankbestĂ¤tigung Ăźber die Restschuld,",
           "selected": false
         },
         {
@@ -194,19 +194,19 @@
         },
         {
           "id": "ugbha3ngd3h6",
-          "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
+          "text": "Bei Ratenkrediten: Nachweis Ăźber monatliche Belastung,",
           "selected": false
         }
       ],
       "lp_items": [
         {
           "id": "fj197a87j8bh",
-          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
+          "text": "vollstĂ¤ndiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "ike1uik2j8bh",
-          "text": "eine aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
+          "text": "eine aktuelle Arbeitsbescheinigung (nicht Ă¤lter als 14 Tage),",
           "selected": false
         },
         {
@@ -226,12 +226,12 @@
         },
         {
           "id": "vdpo83adccrf",
-          "text": "vollständiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
+          "text": "vollstĂ¤ndiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "8ng7gb65ccrf",
-          "text": "Nachweis aktueller Mietkosten (Überweisungsbeleg, Buchungsbestätigung oder Kontoauszug),",
+          "text": "Nachweis aktueller Mietkosten (Ăberweisungsbeleg, BuchungsbestĂ¤tigung oder Kontoauszug),",
           "selected": false
         },
         {
@@ -246,7 +246,7 @@
         },
         {
           "id": "oshj756bffph",
-          "text": "Erklärung zum Beschäftigungsverhältnis (siehe Anhang),",
+          "text": "ErklĂ¤rung zum BeschĂ¤ftigungsverhĂ¤ltnis (siehe Anhang),",
           "selected": false
         },
         {
@@ -256,7 +256,7 @@
         },
         {
           "id": "ezhujf72esvw",
-          "text": "aktuellen Tarifvertrag mit Vergütungstabelle,",
+          "text": "aktuellen Tarifvertrag mit VergĂźtungstabelle,",
           "selected": false
         },
         {
@@ -266,7 +266,7 @@
         },
         {
           "id": "amnjusmhd9te",
-          "text": "Bankbestätigung über die Restschuld,",
+          "text": "BankbestĂ¤tigung Ăźber die Restschuld,",
           "selected": false
         },
         {
@@ -276,7 +276,7 @@
         },
         {
           "id": "0y4s1fybd9te",
-          "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
+          "text": "Bei Ratenkrediten: Nachweis Ăźber monatliche Belastung,",
           "selected": false
         }
       ],
@@ -303,7 +303,7 @@
         },
         {
           "id": "l07dntneswcz",
-          "text": "Schulzeugnisse der letzten fünf Jahre,",
+          "text": "Schulzeugnisse der letzten fĂźnf Jahre,",
           "selected": false
         },
         {
@@ -338,22 +338,22 @@
         },
         {
           "id": "janjr2tcswcz",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Einbürgerungstest,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen EinbĂźrgerungstest,",
           "selected": false
         },
         {
           "id": "9fzsqw3dswcz",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Integrationskurs,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Integrationskurs,",
           "selected": false
         },
         {
           "id": "ehd86ao3swcz",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Orientierungskurs,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Orientierungskurs,",
           "selected": false
         },
         {
           "id": "hc5iv6s0swcz",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Test „Leben in Deutschland“,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Test âLeben in Deutschlandâ,",
           "selected": false
         }
       ],
@@ -375,7 +375,7 @@
         },
         {
           "id": "8boz2oyxsrgb",
-          "text": "Schulzeugnisse der letzten fünf Jahre,",
+          "text": "Schulzeugnisse der letzten fĂźnf Jahre,",
           "selected": false
         },
         {
@@ -410,22 +410,22 @@
         },
         {
           "id": "jgb2o5j6srgb",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Einbürgerungstest,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen EinbĂźrgerungstest,",
           "selected": false
         },
         {
           "id": "4x77zlggsrgb",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Integrationskurs,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Integrationskurs,",
           "selected": false
         },
         {
           "id": "s9o2chgksrgb",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Orientierungskurs,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Orientierungskurs,",
           "selected": false
         },
         {
           "id": "bci4qyaesrgb",
-          "text": "Zertifikat über den erfolgreich abgeschlossenen Test „Leben in Deutschland“,",
+          "text": "Zertifikat Ăźber den erfolgreich abgeschlossenen Test âLeben in Deutschlandâ,",
           "selected": false
         }
       ],
@@ -457,10 +457,89 @@
         },
         {
           "id": "1b9cuxw4it62",
-          "text": "Schulzeugnisse der letzten fünf Jahre,",
+          "text": "Schulzeugnisse der letzten fĂźnf Jahre,",
           "selected": false
         }
       ]
+    },
+    {
+      "id": 4,
+      "titel": "Lebensunterhalt - Freiberufler",
+      "ast_items": [
+        {
+          "id": "u5ngjdb3ir5q",
+          "text": "Letzter Steuerbescheid,",
+          "selected": false
+        },
+        {
+          "id": "r1rcb4hdir5q",
+          "text": "Gewinnermittlung vom Steuerberater,",
+          "selected": false
+        },
+        {
+          "id": "vi9k9yscir5q",
+          "text": "KontoauszĂźge der letzten sechs Monate,",
+          "selected": false
+        },
+        {
+          "id": "fsy8hedpir5q",
+          "text": "Rechnungen und Honorarabrechnungen,",
+          "selected": false
+        },
+        {
+          "id": "z7scjc14ir5q",
+          "text": "Nachweise Ăźber zukĂźnftige AuftrĂ¤ge,",
+          "selected": false
+        },
+        {
+          "id": "g35svjymir5q",
+          "text": "Nachweis der Anmeldung als Freiberufler beim Finanzamt,",
+          "selected": false
+        },
+        {
+          "id": "lkn972wmir5q",
+          "text": "Nachweise Ăźber weitere regelmĂ¤Ăige EinkĂźnfte (falls vorhanden),",
+          "selected": false
+        }
+      ],
+      "lp_items": [
+        {
+          "id": "nf9ya49ljkim",
+          "text": "Letzter Steuerbescheid,",
+          "selected": false
+        },
+        {
+          "id": "stv5kdlwjkim",
+          "text": "Gewinnermittlung vom Steuerberater,",
+          "selected": false
+        },
+        {
+          "id": "cbfh0hskjkim",
+          "text": "KontoauszĂźge der letzten sechs Monate,",
+          "selected": false
+        },
+        {
+          "id": "3q1t2kohjkim",
+          "text": "Rechnungen und Honorarabrechnungen,",
+          "selected": false
+        },
+        {
+          "id": "go7qb9r1jkin",
+          "text": "Nachweise Ăźber zukĂźnftige AuftrĂ¤ge,",
+          "selected": false
+        },
+        {
+          "id": "nmjsu4jljkin",
+          "text": "Nachweis der Anmeldung als Freiberufler beim Finanzamt,",
+          "selected": false
+        },
+        {
+          "id": "zw1cjdzxjkin",
+          "text": "Nachweise Ăźber weitere regelmĂ¤Ăige EinkĂźnfte (falls vorhanden),",
+          "selected": false
+        }
+      ],
+      "ki_items": []
     }
   ]
 }
