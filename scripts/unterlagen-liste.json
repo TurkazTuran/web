@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "exported_at": "2026-11-17T08:56:23.461Z",
+  "exported_at": "2026-12-21T07:59:22.417Z",
   "active_category_id": 1,
   "kategorien": [
     {
@@ -44,7 +44,7 @@
         },
         {
           "id": "zfje6i0n6drc",
-          "text": "Erklärung zur familiären Lebensgemeinschaft (siehe Anhang),",
+          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         }
       ],
@@ -86,7 +86,7 @@
         },
         {
           "id": "dt80c25q6ha6",
-          "text": "Erklärung zur familiären Lebensgemeinschaft (siehe Anhang),",
+          "text": "Erklärung zum gemeinsamen Wohnsitz (siehe Anhang),",
           "selected": false
         }
       ],
@@ -119,12 +119,12 @@
       "ast_items": [
         {
           "id": "6qffh6kqiysk",
-          "text": "Arbeitsvertrag,",
+          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "g5zdazauiysk",
-          "text": "aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
+          "text": "eine aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
           "selected": false
         },
         {
@@ -139,17 +139,17 @@
         },
         {
           "id": "64z3uztz4mlc",
-          "text": "aktueller Rentenversicherungsverlauf der DRV (kann online unter https://www.eservice-drv.de/SelfServiceWeb/ beantragt werden)",
+          "text": "aktueller Rentenversicherungsverlauf der DRV (kann online beantragt werden https://www.eservice-drv.de/SelfServiceWeb)",
           "selected": false
         },
         {
           "id": "xgohgghac9sj",
-          "text": "Mietvertrag/Untermietvertrag,",
+          "text": "vollständiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "31sveqf6c9sj",
-          "text": "Nachweis aktueller Mietkosten,",
+          "text": "Nachweis aktueller Mietkosten (Überweisungsbeleg, Buchungsbestätigung oder Kontoauszug),",
           "selected": false
         },
         {
@@ -166,17 +166,47 @@
           "id": "6smjft8ofdba",
           "text": "Erklärung zum Beschäftigungsverhältnis (siehe Anhang),",
           "selected": false
+        },
+        {
+          "id": "vvvxr20xensl",
+          "text": "Stellenbeschreibung,",
+          "selected": false
+        },
+        {
+          "id": "gjxn0306ensl",
+          "text": "aktuellen Tarifvertrag mit Vergütungstabelle,",
+          "selected": false
+        },
+        {
+          "id": "84sttu9wd3h6",
+          "text": "Kreditvertrag mit aktuellen Saldoangaben,",
+          "selected": false
+        },
+        {
+          "id": "qt6neatvd3h6",
+          "text": "Bankbestätigung über die Restschuld,",
+          "selected": false
+        },
+        {
+          "id": "cre4filid3h6",
+          "text": "Tilgungsplan (falls vorhanden),",
+          "selected": false
+        },
+        {
+          "id": "ugbha3ngd3h6",
+          "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
+          "selected": false
         }
       ],
       "lp_items": [
         {
           "id": "fj197a87j8bh",
-          "text": "Arbeitsvertrag,",
+          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "ike1uik2j8bh",
-          "text": "aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
+          "text": "eine aktuelle Arbeitsbescheinigung (nicht älter als 14 Tage),",
           "selected": false
         },
         {
@@ -191,17 +221,17 @@
         },
         {
           "id": "lubb89f14pgw",
-          "text": "aktueller Rentenversicherungsverlauf der DRV (kann online unter https://www.eservice-drv.de/SelfServiceWeb/ beantragt werden)",
+          "text": "aktueller Rentenversicherungsverlauf der DRV (kann online beantragt werden https://www.eservice-drv.de/SelfServiceWeb),",
           "selected": false
         },
         {
           "id": "vdpo83adccrf",
-          "text": "Mietvertrag/Untermietvertrag,",
+          "text": "vollständiger Miet-/Untermietvertrag, der von Vermieter und Mieter unterschrieben wurde,",
           "selected": false
         },
         {
           "id": "8ng7gb65ccrf",
-          "text": "Nachweis aktueller Mietkosten,",
+          "text": "Nachweis aktueller Mietkosten (Überweisungsbeleg, Buchungsbestätigung oder Kontoauszug),",
           "selected": false
         },
         {
@@ -217,6 +247,36 @@
         {
           "id": "oshj756bffph",
           "text": "Erklärung zum Beschäftigungsverhältnis (siehe Anhang),",
+          "selected": false
+        },
+        {
+          "id": "cd7twdx3esvw",
+          "text": "Stellenbeschreibung,",
+          "selected": false
+        },
+        {
+          "id": "ezhujf72esvw",
+          "text": "aktuellen Tarifvertrag mit Vergütungstabelle,",
+          "selected": false
+        },
+        {
+          "id": "xzkqnanbd9te",
+          "text": "Kreditvertrag mit aktuellen Saldoangaben,",
+          "selected": false
+        },
+        {
+          "id": "amnjusmhd9te",
+          "text": "Bankbestätigung über die Restschuld,",
+          "selected": false
+        },
+        {
+          "id": "wqzp8zcvd9te",
+          "text": "Tilgungsplan (falls vorhanden),",
+          "selected": false
+        },
+        {
+          "id": "0y4s1fybd9te",
+          "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
           "selected": false
         }
       ],
@@ -234,6 +294,11 @@
         {
           "id": "zk8pili0swcz",
           "text": "Ausbildungsvertrag,",
+          "selected": false
+        },
+        {
+          "id": "prdozzzks8ma",
+          "text": "Immatrikulationsbescheinigung/Studienbescheinigung,",
           "selected": false
         },
         {
@@ -301,6 +366,11 @@
         {
           "id": "veqfh5z1srgb",
           "text": "Ausbildungsvertrag,",
+          "selected": false
+        },
+        {
+          "id": "hyxurfiis6aq",
+          "text": "Immatrikulationsbescheinigung/Studienbescheinigung,",
           "selected": false
         },
         {
@@ -373,6 +443,16 @@
         {
           "id": "j6h7d07009cj",
           "text": "aktuelle Schulbescheinigung,",
+          "selected": false
+        },
+        {
+          "id": "y2q15ap22jef",
+          "text": "alle Schulzeugnisse,",
+          "selected": false
+        },
+        {
+          "id": "qkhpdlnnsd9e",
+          "text": "Immatrikulationsbescheinigung/Studienbescheinigung,",
           "selected": false
         },
         {
