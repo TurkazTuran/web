@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "exported_at": "2026-12-21T11:44:49.693Z",
-  "active_category_id": 4,
+  "exported_at": "2026-12-23T10:55:12.025Z",
+  "active_category_id": 1,
   "kategorien": [
     {
       "id": 1,
@@ -15,7 +15,7 @@
         {
           "id": "ly5kauufp838",
           "text": "Aufenthaltskarte,",
-          "selected": true
+          "selected": false
         },
         {
           "id": "iizafzjp2q1l",
@@ -119,7 +119,7 @@
       "ast_items": [
         {
           "id": "6qffh6kqiysk",
-          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
+          "text": "vollständiger Arbeitsvertrag, der von Arbeitgeber und Arbeitnehmer unterschrieben wurde,",
           "selected": false
         },
         {
@@ -201,7 +201,7 @@
       "lp_items": [
         {
           "id": "fj197a87j8bh",
-          "text": "vollständiger Arbeitsvertrag, der von beiden Parteien unterschrieben wurde,",
+          "text": "vollständiger Arbeitsvertrag, der von Arbeitgeber und Arbeitnehmer unterschrieben wurde,",
           "selected": false
         },
         {
