@@ -1,12 +1,17 @@
 {
   "version": 6,
-  "exported_at": "2026-12-23T10:55:12.025Z",
+  "exported_at": "2026-12-29T11:39:20.828Z",
   "active_category_id": 1,
   "kategorien": [
     {
       "id": 1,
       "titel": "Personaldokumente",
       "ast_items": [
+        {
+          "id": "62d0741aumln",
+          "text": "amtliche Meldebestätigung,",
+          "selected": false
+        },
         {
           "id": "0bzdjire9rc8",
           "text": "Aufenthaltstitel,",
@@ -50,6 +55,11 @@
       ],
       "lp_items": [
         {
+          "id": "h8yor08nuq97",
+          "text": "amtliche Meldebestätigung,",
+          "selected": false
+        },
+        {
           "id": "m3wzr6rzqa8m",
           "text": "Aufenthaltstitel,",
           "selected": false
@@ -91,6 +101,11 @@
         }
       ],
       "ki_items": [
+        {
+          "id": "8ygtp4dnuuxg",
+          "text": "amtliche Meldebestätigung,",
+          "selected": false
+        },
         {
           "id": "apzq4s829ym1",
           "text": "Aufenthaltstitel,",
