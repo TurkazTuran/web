@@ -14,6 +14,7 @@
             --accent: #3b5bfd;
             --ok: #16a34a;
             --bad: #dc2626;
+            --warn: #f97316;
         }
 
         * { box-sizing: border-box; }
@@ -83,7 +84,7 @@
         /* Segment-Schalter für den Status */
         .segmented {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 4px;
             padding: 4px;
             background: #f1f4f9;
@@ -108,11 +109,12 @@
         }
 
         .segmented .dot {
-            width: 9px; height: 9px; border-radius: 50%;
+            width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px;
         }
 
         .segmented label[for="stGreen"] .dot { background: var(--ok); }
         .segmented label[for="stRed"] .dot { background: var(--bad); }
+        .segmented label[for="stOrange"] .dot { background: var(--warn); }
 
         .segmented input:checked + label {
             background: #fff;
@@ -224,6 +226,9 @@
 
                 <input type="radio" name="status" id="stRed" value="red" onchange="updateStamp()">
                 <label for="stRed"><span class="dot"></span>Nicht verifiziert</label>
+
+                <input type="radio" name="status" id="stOrange" value="orange" onchange="updateStamp()">
+                <label for="stOrange"><span class="dot"></span>Nicht online verifizierbar</label>
             </div>
         </div>
 
@@ -271,10 +276,11 @@
 
     // Stempelmaße (1x) – Ausgabe-PNG ist 4x so groß (1440 × 928 px)
     const W = 360, H = 232, S = 4;
-    const COLORS = { green: '#16a34a', red: '#dc2626' };
+    const COLORS = { green: '#16a34a', red: '#dc2626', orange: '#f97316' };
 
     function getStampData() {
-        const isGreen = document.querySelector('input[name="status"]:checked').value === 'green';
+        const status = document.querySelector('input[name="status"]:checked').value;
+        const isGreen = status === 'green';
 
         // Datum formatieren (JJJJ-MM-TT zu TT.MM.JJJJ)
         const dateVal = document.getElementById('dateInput').value;
@@ -288,8 +294,9 @@
 
         return {
             isGreen,
-            color: isGreen ? COLORS.green : COLORS.red,
-            headerText: isGreen ? 'VERIFIZIERT' : 'NICHT VERIFIZIERT',
+            status,
+            color: COLORS[status],
+            headerText: { green: 'VERIFIZIERT', red: 'NICHT VERIFIZIERT', orange: 'NICHT ONLINE VERIFIZIERBAR' }[status],
             sachbearbeiter: document.getElementById('sachbearbeiterInput').value,
             stellenzeichen: document.getElementById('stellenzeichenInput').value || '–',
             date: formattedDate,
@@ -376,8 +383,14 @@
 
         // Überschrift
         const hm = headerMetrics(ctx);
-        ctx.font = `800 ${hm.size}px ${FONT}`;
-        drawSpaced(ctx, d.headerText, W / 2, 42.5, hm.spacing, true);
+        let hSize = hm.size, hSpacing = hm.spacing;
+        ctx.font = `800 ${hSize}px ${FONT}`;
+        if (d.status === 'orange') {   // längerer Text: Schrift verkleinern, Abstand zurücksetzen
+            hSpacing = 0;
+            hSize = hSize * 300 / spacedWidth(ctx, d.headerText, 0);
+            ctx.font = `800 ${hSize}px ${FONT}`;
+        }
+        drawSpaced(ctx, d.headerText, W / 2, 42.5, hSpacing, true);
 
         // Trennlinie unter der Überschrift
         ctx.lineWidth = 1.25;
@@ -430,6 +443,11 @@
             ctx.moveTo(cx - 13.25, cy + 0.5);
             ctx.lineTo(cx - 3.5,   cy + 11.25);
             ctx.lineTo(cx + 15.5,  cy - 13.25);
+        } else if (d.status === 'orange') {
+            ctx.moveTo(cx, cy - 14);
+            ctx.lineTo(cx, cy + 2);
+            ctx.moveTo(cx, cy + 12.5);
+            ctx.lineTo(cx, cy + 12.6);
         } else {
             ctx.moveTo(cx - 12.5, cy - 12.75);
             ctx.lineTo(cx + 12.5, cy + 12.25);
@@ -456,7 +474,7 @@
 
         const d = getStampData();
         const dateVal = d.dateVal || new Date().toISOString().slice(0, 10);
-        const fileName = `stempel-${d.isGreen ? 'verifiziert' : 'nicht-verifiziert'}-${dateVal}.png`;
+        const fileName = `stempel-${{ green: 'verifiziert', red: 'nicht-verifiziert', orange: 'nicht-online-verifizierbar' }[d.status]}-${dateVal}.png`;
 
         canvas.toBlob(function (blob) {
             const url = URL.createObjectURL(blob);
