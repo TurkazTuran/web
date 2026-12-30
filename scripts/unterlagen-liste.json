@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "exported_at": "2026-12-29T11:39:20.828Z",
-  "active_category_id": 1,
+  "exported_at": "2026-12-29T12:37:37.692Z",
+  "active_category_id": 2,
   "kategorien": [
     {
       "id": 1,
@@ -211,6 +211,26 @@
           "id": "ugbha3ngd3h6",
           "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
           "selected": false
+        },
+        {
+          "id": "ax0e27vdtix1",
+          "text": "Grundbuchauszug (Abteilung I, II und III),",
+          "selected": false
+        },
+        {
+          "id": "ca5fg5vgtix1",
+          "text": "Darlehensvertrag sowie aktueller Jahreskontoauszug / Zins- und Tilgungsplan,",
+          "selected": false
+        },
+        {
+          "id": "zyuzskdptix1",
+          "text": "Nachweise über die laufenden Hausbewirtschaftungskosten / Nebenkosten,",
+          "selected": false
+        },
+        {
+          "id": "y4sdtc4htix1",
+          "text": "aktueller Wirtschaftsplan sowie letzte Jahresabrechnung der Hausverwaltung,",
+          "selected": false
         }
       ],
       "lp_items": [
@@ -292,6 +312,26 @@
         {
           "id": "0y4s1fybd9te",
           "text": "Bei Ratenkrediten: Nachweis über monatliche Belastung,",
+          "selected": false
+        },
+        {
+          "id": "rwq2x5uutyb1",
+          "text": "Grundbuchauszug (Abteilung I, II und III),",
+          "selected": false
+        },
+        {
+          "id": "zvhaxnswtyb1",
+          "text": "Darlehensvertrag sowie aktueller Jahreskontoauszug / Zins- und Tilgungsplan,",
+          "selected": false
+        },
+        {
+          "id": "srruwbsutyb1",
+          "text": "Nachweise über die laufenden Hausbewirtschaftungskosten / Nebenkosten,",
+          "selected": false
+        },
+        {
+          "id": "h3pq6i6qtyb1",
+          "text": "aktueller Wirtschaftsplan sowie letzte Jahresabrechnung der Hausverwaltung,",
           "selected": false
         }
       ],
